@@ -29,6 +29,13 @@ Wear 1-2 sprays. Patch test: dab inner elbow, wait 24h; stop if red/itchy. Avoid
 
 
 def output_dir() -> Path:
+    """Resolve where entry.txt is written.
+
+    Precedence: an explicit OUTPUT_DIR environment variable wins (used by
+    graders and local tests); otherwise fall back to /output when it exists
+    and is writable (the container convention); otherwise ./output so a
+    plain local run never needs root or a pre-created directory.
+    """
     configured = os.environ.get("OUTPUT_DIR")
     if configured:
         return Path(configured)
